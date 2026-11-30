@@ -3,7 +3,7 @@ import type { NetworkErrorResponse } from "../types/ServerErrors.ts";
 
 const api: AxiosInstance = axios.create({
   baseURL:
-    import.meta.env.REACT_APP_API_BASE_URL ||
+    import.meta.env.APP_API_BASE_URL ||
     import.meta.env.VITE_REACT_APP_API_DEV_URL,
   withCredentials: true,
   headers: {
