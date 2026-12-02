@@ -17,6 +17,8 @@ interface DataTableProps<T> {
     pageSize?: number;
     onEdit?: (item: T) => void;
     onDelete?: (item: T) => void;
+    rowActions?: (item: T) => ReactNode;
+    canModify?: (item: T) => boolean;
 }
 
 const DataTable = <T, >(
@@ -28,21 +30,22 @@ const DataTable = <T, >(
         pageSize = 10,
         onEdit,
         onDelete,
+        canModify,
+        rowActions
     }: DataTableProps<T>
 ) => {
     const [page, setPage] = useState(1);
-
+    const hasActions = !!(onEdit || onDelete || rowActions);
     const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
     const currentPage = Math.min(page, pageCount); // the list can shrink after a delete
     const visible = items.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-    const hasActions = !!(onEdit || onDelete);
 
     if (items.length === 0) return <>{empty}</>;
 
     return (
         <VStack align="stretch" gap="4">
             <Table.ScrollArea borderWidth="1px" rounded="md">
-                <Table.Root size="sm" interactive>
+                <Table.Root size="sm">
                     <Table.Header>
                         <Table.Row>
                             {columns.map((c) => (
@@ -64,17 +67,17 @@ const DataTable = <T, >(
                                 {hasActions && (
                                     <Table.Cell textAlign="end">
                                         <HStack justify="flex-end" gap="1">
-                                            {onEdit && (
+                                            {rowActions?.(item)}
+                                            {onEdit && (canModify?.(item) ?? true) && (
                                                 <IconButton aria-label="Editar" size="xs" variant="ghost"
+                                                            colorPalette={"green"}
                                                             onClick={() => onEdit(item)}>
                                                     <LuPencil/>
                                                 </IconButton>
                                             )}
-                                            {onDelete && (
-                                                <IconButton
-                                                    aria-label="Excluir" size="xs" variant="ghost" colorPalette="red"
-                                                    onClick={() => onDelete(item)}
-                                                >
+                                            {onDelete && (canModify?.(item) ?? true) && (
+                                                <IconButton aria-label="Excluir" size="xs" variant="ghost"
+                                                            colorPalette="red" onClick={() => onDelete(item)}>
                                                     <LuTrash2/>
                                                 </IconButton>
                                             )}
