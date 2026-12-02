@@ -18,19 +18,11 @@ export const EMPTY_MEMBER: WalletMemberValues = {
 }
 
 export interface WalletValues {
-    id: string,
     name: string,
-    memberEmails: string[],
-    ownerEmail: string,
     description: string,
-    createdIn: string,
 }
 
 export const EMPTY_WALLET: WalletValues = {
-    id: "",
     name: "",
-    memberEmails: [],
-    ownerEmail: "",
     description: "",
-    createdIn: "",
 }
