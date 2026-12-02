@@ -23,20 +23,20 @@ class AuthService extends BaseService {
     }
 
     async requestResetCode(data: ForgotValues): Promise<AxiosResponse> {
-        return await this.postWithTarget("/forgot-password", data);
+        return await this.postWithTarget("forgot-password", data);
     }
 
     async registerNewUser(data: RegisterValues): Promise<AxiosResponse> {
-        return await this.postWithTarget("/register", data);
+        return await this.postWithTarget("register", data);
     }
 
     async resetPassword(data: ResetValues): Promise<AxiosResponse> {
-        return await this.postWithTarget("/reset-password", data);
+        return await this.postWithTarget("reset-password", data);
     }
 
     async login(data: LoginValues): Promise<AxiosResponse> {
         try {
-            const resposta = await this.postWithTarget('/login', data);
+            const resposta = await this.postWithTarget('login', data);
             localStorage.setItem(this.USER_KEY, JSON.stringify(resposta.data));
             return resposta.data;
         } catch (erro) {
@@ -48,7 +48,7 @@ class AuthService extends BaseService {
         if (this.isAuthenticated()) {
             localStorage.clear();
             sessionStorage.clear();
-            await this.postWithTarget("/logout");
+            await this.postWithTarget("logout");
         }
     }
 

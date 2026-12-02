@@ -1,5 +1,6 @@
 import BaseService from "@/services/BaseService.ts";
 import type {WalletValues} from "@/types/Wallets/WalletType.ts";
+import type {WalletResponseValues} from "@/types/ServerResponseDTO.ts";
 
 
 export class WalletService extends BaseService {
@@ -17,20 +18,20 @@ export class WalletService extends BaseService {
         return this.#instance;
     }
 
-    async list(walletId: string) {
-        return await this.getById(walletId)
+    async list() {
+        return this.get<WalletResponseValues[]>();
     }
 
-    async update(walletId: string, v: WalletValues) {
-        return await this.put(walletId, v);
+    async create(data: WalletValues) {
+        return this.post(data);
     }
 
-    async create(v: WalletValues) {
-        return await this.post(v);
+    async update(id: string, data: WalletValues) {
+        return this.put(id, data);
     }
 
-    async remove(walletId: string) {
-        return await this.delete(walletId);
+    async remove(id: string) {
+        return this.delete(id);
     }
 
 
