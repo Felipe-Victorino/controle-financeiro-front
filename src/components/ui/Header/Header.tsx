@@ -61,26 +61,32 @@ const PageHeader = () => {
     } else {
 
         return (
-            <Flex
-                justify={"space-between"}
-                w={"100%"}
-                h={"6%"}
-                paddingX={"5%"}
-                position={"fixed"}
-
-                align={"center"}
-            >
-                <HeaderLogo homepage={"/home" +
-                    ""}/>
-
-                <HStack>
-                    <ColorModeButton/>
-                    <HeaderDrawer/>
-
-                </HStack>
-            </Flex>
+            <LoggedInHeader/>
         )
     }
+}
+
+const LoggedInHeader = () => {
+    return (
+        <Flex
+            justify={"space-between"}
+            w={"100%"}
+            h={"6%"}
+            paddingX={"5%"}
+            position={"fixed"}
+
+            align={"center"}
+        >
+            <HeaderLogo homepage={"/home" +
+                ""}/>
+
+            <HStack>
+                <ColorModeButton/>
+                <HeaderDrawer/>
+
+            </HStack>
+        </Flex>
+    )
 }
 
 export default PageHeader;
