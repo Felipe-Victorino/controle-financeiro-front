@@ -3,7 +3,8 @@ import {Badge, Text} from "@chakra-ui/react";
 import type {DataColumn} from "@/components/ui/DataTable/DataTable";
 import type {CategoryResponseValues, TransactionResponseValues} from "@/types/ServerResponseDTO.ts";
 import {CATEGORY_TYPES} from "@/types/Category/CategoryTypes";
-import {formatCurrency, formatDateOnly} from "@/utils/format";
+import {formatDateOnly} from "@/utils/format";
+import {AmountText} from "@/components/ui/AmountText/AmountText.tsx";
 
 // a function because the category names come from a list loaded at runtime
 export const buildTransactionColumns = (categories: CategoryResponseValues[]): DataColumn<TransactionResponseValues>[] => {
@@ -25,13 +26,7 @@ export const buildTransactionColumns = (categories: CategoryResponseValues[]): D
             header: "Valor",
             align: "end",
             cell: (t) => (
-                <Text
-                    fontWeight="semibold"
-                    fontVariantNumeric="tabular-nums"
-                    color={t.type === "RECEIPT" ? "green.600" : "red.600"}
-                >
-                    {t.type === "RECEIPT" ? "+ " : "- "}{formatCurrency(t.value)}
-                </Text>
+                <AmountText type={t.type} value={t.value}/>
             ),
         },
         {header: "Criado por", hideBelow: "lg", cell: (t) => t.createdBy},
