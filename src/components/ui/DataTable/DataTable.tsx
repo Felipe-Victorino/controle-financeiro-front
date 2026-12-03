@@ -45,7 +45,7 @@ const DataTable = <T, >(
     return (
         <VStack align="stretch" gap="4">
             <Table.ScrollArea borderWidth="1px" rounded="md">
-                <Table.Root size="sm">
+                <Table.Root size="md">
                     <Table.Header>
                         <Table.Row>
                             {columns.map((c) => (

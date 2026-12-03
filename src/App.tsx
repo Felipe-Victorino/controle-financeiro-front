@@ -18,6 +18,7 @@ import {Toaster} from "@/components/ui/toaster.tsx";
 import PageUser from "@/pages/User/PageUser.tsx";
 import PageWallets from "@/pages/Wallets/PageWallets.tsx";
 import PageTransactions from "@/pages/Transactions/PageTransactions.tsx";
+import PageRecentTransactions from "@/pages/RecentTransactions/PageRecentTransactions.tsx";
 
 function App() {
 
@@ -54,6 +55,8 @@ function App() {
                     <Route path={"wallets"} element={<PrivateRoute><PageWallets/></PrivateRoute>}/>
                     <Route path={"/wallets/:walletId/transactions"}
                            element={<PrivateRoute><PageTransactions/></PrivateRoute>}/>
+
+                    <Route path={"transactions"} element={<PrivateRoute><PageRecentTransactions/></PrivateRoute>}/>
 
 
                 </Routes>

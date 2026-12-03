@@ -33,6 +33,8 @@ export interface WalletResponseValues {
 }
 
 export interface TransactionResponseValues {
+    categoryName: string | null;
+    walletName: string | null;
     id: number,
     walletId: string,
     categoryId: number,
