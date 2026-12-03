@@ -1,5 +1,6 @@
 import {CloseButton, Dialog, Portal} from "@chakra-ui/react";
 import {type ReactNode} from "react";
+import {createContext, useContext, useRef, type RefObject} from "react";
 
 interface ModalDialogProps {
     open: boolean;
@@ -12,6 +13,9 @@ interface ModalDialogProps {
     children?: ReactNode;
 }
 
+const DialogContainerContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
+export const useDialogContainer = () => useContext(DialogContainerContext);
+
 export const ModalDialog = ({
                                 open,
                                 onOpenChange,
@@ -23,8 +27,11 @@ export const ModalDialog = ({
                                 description
 
                             }: ModalDialogProps) => {
+
+    const contentRef = useRef<HTMLDivElement>(null);
     return (
         <Dialog.Root
+
             open={open}
             onOpenChange={(e) => onOpenChange(e.open)}
             role={role}
@@ -33,7 +40,7 @@ export const ModalDialog = ({
             <Portal>
                 <Dialog.Backdrop/>
                 <Dialog.Positioner>
-                    <Dialog.Content>
+                    <Dialog.Content ref={contentRef}>
                         <Dialog.Header>
                             <Dialog.Title>{title}</Dialog.Title>
                         </Dialog.Header>
