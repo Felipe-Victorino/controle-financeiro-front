@@ -1,5 +1,5 @@
 import {MdCategory, MdHome, MdSettings, MdSwapHoriz, MdWallet} from "react-icons/md";
-import {Button, For, Icon} from "@chakra-ui/react";
+import {Button, For, Icon, Stack} from "@chakra-ui/react";
 import {useNavigate} from "react-router-dom";
 
 const NavigationBar = () => {
@@ -15,24 +15,27 @@ const NavigationBar = () => {
     ]
 
     return (
-        <For each={navLinks}>
-            {(item, index) => (
-                <Button
-                    w={"100%"}
-                    size={"xl"}
-                    key={index}
-                    onClick={() => navigate(item.link)}
-                    variant={"ghost"}
-                    justifyContent={"start"}
-                >
-                    <Icon size={"lg"}>
-                        {item.icon}
-                    </Icon>
+        <Stack>
+            <For each={navLinks}>
+                {(item, index) => (
+                    <Button
+                        w={"100%"}
+                        size={"xl"}
+                        key={index}
+                        onClick={() => navigate(item.link)}
+                        variant={"ghost"}
+                        justifyContent={"start"}
+                    >
+                        <Icon size={"lg"}>
+                            {item.icon}
+                        </Icon>
 
-                    {item.name}
-                </Button>
-            )}
-        </For>
+                        {item.name}
+                    </Button>
+                )}
+            </For>
+        </Stack>
+
     )
 }
 

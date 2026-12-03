@@ -1,4 +1,4 @@
-import {Box, VStack} from "@chakra-ui/react";
+import {HStack, VStack} from "@chakra-ui/react";
 import type {ReactNode} from "react";
 import PageHeader from "@/components/ui/Header/Header.tsx";
 
@@ -12,18 +12,15 @@ const PageContainer = ({children}: { children: ReactNode }) => {
             w={{base: "100%"}}
             h={"100%"}
         >
-            <VStack w={{base: "100%", md: "70%"}} h={"100%"} gap={"5%"}>
+            <VStack w={{base: "100%"}} h={"100%"} gap={"5%"}>
                 <PageHeader/>
-                <Box h={"100%"} w={"100%"} paddingY={"6%"}>
+                <HStack h={"100%"} w={"100%"} paddingTop={{base: "8%", md: "6%"}} alignItems={"flex-start"}>
                     {children}
-                </Box>
 
+                </HStack>
 
             </VStack>
-
-
         </VStack>
     )
 };
-
 export default PageContainer;

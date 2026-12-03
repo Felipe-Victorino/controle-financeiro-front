@@ -1,5 +1,6 @@
-import {Box, Flex, Separator, Stack} from "@chakra-ui/react"
+import {Box, Flex, HStack, Separator, Stack} from "@chakra-ui/react"
 import type {ReactNode} from "react";
+import Sidebar from "@/components/ui/Navigation/Sidebar.tsx";
 
 interface DashStructure {
     dashHeader: ReactNode
@@ -9,20 +10,25 @@ interface DashStructure {
 
 const DashboardContainer = ({dashHeader, children}: DashStructure) => {
     return (
-        <Stack
-            paddingTop={6}
-            padding={8}
-            justify={"stretch"}
-            align={"stretch"}
-        >
-            <Box>
-                {dashHeader}
-            </Box>
-            <Separator/>
-            <Flex direction={{base: "column"}} gap={"0.5rem"} >
-                {children}
-            </Flex>
-        </Stack>
+        <HStack w={"100%"} h={"100%"} alignItems={"start"}>
+            <Sidebar/>
+            <Stack
+                paddingTop={6}
+                padding={6}
+                justify={"stretch"}
+                align={"stretch"}
+                w={"100%"}
+            >
+                <Box>
+                    {dashHeader}
+                </Box>
+                <Separator/>
+                <Flex direction={{base: "column"}} gap={"0.5rem"}>
+                    {children}
+                </Flex>
+            </Stack>
+        </HStack>
+
     )
 }
 
