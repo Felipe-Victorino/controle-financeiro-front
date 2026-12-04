@@ -80,7 +80,7 @@ const LoggedInHeader = () => {
             <HeaderLogo homepage={"/home" +
                 ""}/>
 
-            <HStack base={{display: "block"}} md={{display: "none"}}>
+            <HStack>
                 <ColorModeButton/>
                 <HeaderDrawer/>
 

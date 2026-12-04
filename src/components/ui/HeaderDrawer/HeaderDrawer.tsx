@@ -16,7 +16,7 @@ const HeaderDrawer = () => {
     return (
         <Drawer.Root>
             <Drawer.Trigger asChild>
-                <Button variant="ghost" size="md">
+                <Button variant="ghost" size="md" base={{display: "block"}} md={{display: "none"}}>
                     <Icon>
                         <MdMenu/>
                     </Icon>
