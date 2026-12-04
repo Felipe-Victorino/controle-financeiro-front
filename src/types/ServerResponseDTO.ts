@@ -45,3 +45,9 @@ export interface TransactionResponseValues {
     createdBy: string;
     createdIn: string;
 }
+
+export interface BalanceResponseValues {
+    receipts: number,
+    expenses: number,
+    balance: number
+}
