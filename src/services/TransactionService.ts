@@ -1,5 +1,6 @@
 import BaseService from "@/services/BaseService.ts";
 import type {TransactionValues} from "@/types/Transactions/TransactionTypes.ts";
+import type {BalanceResponseValues} from "@/types/ServerResponseDTO.ts";
 
 export class TransactionService extends BaseService {
     static #instance: TransactionService;
@@ -38,5 +39,7 @@ export class TransactionService extends BaseService {
         return await this.deleteWithTarget(`${this.base(walletId)}`, id);
     }
 
-
+    async balance(walletId: string) {
+        return this.get<BalanceResponseValues>(`${this.base(walletId)}/balance`);
+    }
 }

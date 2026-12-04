@@ -1,5 +1,5 @@
 import BaseService from "@/services/BaseService.ts";
-import type {TransactionResponseValues} from "@/types/ServerResponseDTO.ts";
+import type {BalanceResponseValues, TransactionResponseValues} from "@/types/ServerResponseDTO.ts";
 
 export class UserTransactionService extends BaseService {
     static #instance: UserTransactionService;
@@ -17,5 +17,9 @@ export class UserTransactionService extends BaseService {
 
     recent(limit: number) {
         return this.get<TransactionResponseValues[]>(`recent?limit=${limit}`);
+    }
+
+    balance() {
+        return this.get<BalanceResponseValues>("balance");
     }
 }
