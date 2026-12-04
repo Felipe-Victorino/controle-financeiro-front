@@ -14,6 +14,7 @@ import {ConfirmDialog} from "@/components/ui/ModalDialog/ConfirmDialog.tsx";
 import {EMPTY_CATEGORY} from "@/types/Category/CategoryTypes.ts";
 import type {InfoField} from "@/components/ui/InfoList/InfoList.tsx";
 import {DataCard} from "@/components/ui/InfoList/DataCard.tsx";
+import {ExportMenu} from "@/components/ui/ExportMenu.tsx";
 
 
 export const categoryFields: InfoField<CategoryResponseValues>[] = [
@@ -115,6 +116,7 @@ const PageCategories = () => {
                         fields={categoryFields}
                         onEdit={openEdit}
                         onDelete={openDelete}
+                        actions={(c) => (<ExportMenu categoryId={c.id}/>)}
                     />}
                 </For>
                 <ModalDialog

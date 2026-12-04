@@ -19,6 +19,7 @@ import {ConfirmDialog} from "@/components/ui/ModalDialog/ConfirmDialog.tsx";
 import {buildTransactionColumns} from "@/pages/Transactions/form/TransactionColumns.tsx";
 import DataTable from "@/components/ui/DataTable/DataTable.tsx";
 import {BalanceCard} from "@/components/ui/DataCards/Summaries/BalanceCard.tsx";
+import {ExportMenu} from "@/components/ui/ExportMenu.tsx";
 
 type DialogMode = "create" | "edit" | "delete" | null;
 
@@ -79,7 +80,11 @@ const PageTransactions = () => {
                 }
             >
                 <HStack justify="space-between">
-                    <Button onClick={() => setMode("create")}>Nova transação</Button>
+                    <HStack>
+                        <Button onClick={() => setMode("create")}>Nova transação</Button>
+                        <ExportMenu walletId={walletId}/>
+                    </HStack>
+
                     <HStack>
                         <Badge colorPalette={live ? "green" : "gray"}>{live ? "Ao vivo" : "Desconectado"}</Badge>
                         <Text fontWeight="semibold">Saldo: {formatCurrency(balance)}</Text>

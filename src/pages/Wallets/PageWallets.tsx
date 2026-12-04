@@ -18,6 +18,7 @@ import {ModalDialog} from "@/components/ui/ModalDialog/ModalDialog.tsx";
 import {ConfirmDialog} from "@/components/ui/ModalDialog/ConfirmDialog.tsx";
 import {WalletMembersDialog} from "@/pages/Wallets/form/WalletMembersDialog.tsx";
 import {MdAdd, MdPerson} from "react-icons/md";
+import {ExportMenu} from "@/components/ui/ExportMenu.tsx";
 
 
 type DialogMode = "create" | "edit" | "delete" | "members" | null;
@@ -84,6 +85,7 @@ const PageWallets = () => {
                             </Button>
                             <Button size="xs" variant="ghost"
                                     onClick={() => open("members", w)}><Icon><MdPerson/></Icon>Membros</Button>
+                            <ExportMenu walletId={w.id} label="Exportar"/>
                         </>
                     )}
                     empty={
