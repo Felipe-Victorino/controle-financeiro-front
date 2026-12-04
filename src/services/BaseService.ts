@@ -36,6 +36,10 @@ abstract class BaseService {
     async get<T = any>(target?: string | number | undefined) {
         return await api.get<T>(target === undefined ? this.endPoint : `${this.endPoint}/${target}`);
     }
+
+    async getBlob(target: string, params?: object) {
+        return await api.get<Blob>(`${this.endPoint}/${target}`, {params, responseType: "blob"});
+    }
 }
 
 export default BaseService;
