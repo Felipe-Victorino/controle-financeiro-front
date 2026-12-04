@@ -1,5 +1,7 @@
 import BaseService from "@/services/BaseService.ts";
 import type {BalanceResponseValues, TransactionResponseValues} from "@/types/ServerResponseDTO.ts";
+import type {ExportParams} from "@/types/ExportParams.ts";
+
 
 export class UserTransactionService extends BaseService {
     static #instance: UserTransactionService;
@@ -21,5 +23,10 @@ export class UserTransactionService extends BaseService {
 
     balance() {
         return this.get<BalanceResponseValues>("balance");
+    }
+
+
+    exportFile(params: ExportParams) {
+        return this.getBlob("export", params);   // GET /transactions/export?...
     }
 }
