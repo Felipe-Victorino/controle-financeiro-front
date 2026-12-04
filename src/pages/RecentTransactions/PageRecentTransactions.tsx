@@ -4,7 +4,8 @@ import DashboardTitle from "@/components/ui/DashboardTitle/DashboardTitle.tsx";
 import {useRecentTransactions} from "@/hooks/useRecentTransactions.ts";
 import DataTable from "@/components/ui/DataTable/DataTable.tsx";
 import {recentTransactionColumns} from "@/pages/RecentTransactions/RecentTransactionsColumns.tsx";
-import {Button, Spinner, VStack, Text} from "@chakra-ui/react";
+import {Button, Spinner, VStack, Text, Separator} from "@chakra-ui/react";
+import AiSummaryBox from "@/components/ui/DataCards/Summaries/AiSummaryBox.tsx";
 
 const PageRecentTransactions = () => {
     const {transactions, isLoading, error, reload} = useRecentTransactions(50);
@@ -16,7 +17,12 @@ const PageRecentTransactions = () => {
                     <DashboardTitle name="Transações recentes" body="Suas últimas transações em todas as carteiras."/>
                 }
             >
+                <AiSummaryBox/>
+
+                <Separator/>
+
                 <DataTable
+
                     items={transactions}
                     columns={recentTransactionColumns}
                     rowKey={(t) => t.id}
@@ -29,6 +35,8 @@ const PageRecentTransactions = () => {
                         )
                     }
                 />
+
+
             </DashboardContainer>
         </PageContainer>
     );
