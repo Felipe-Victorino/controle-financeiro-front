@@ -2,12 +2,13 @@ import PageContainer from "@/components/ui/Containers/PageContainer.tsx";
 import {useNavigate} from "react-router-dom";
 import DashboardContainer from "@/components/ui/Containers/DashboardContainer.tsx";
 import DashboardTitle from "@/components/ui/DashboardTitle/DashboardTitle.tsx";
-import RecentTransactionsCard from "@/components/ui/DataCards/RecentTransactionsCard.tsx";
-import FinanceSummary from "@/components/ui/DataCards/FinanceSummary.tsx";
+import RecentTransactionsCard from "@/components/ui/DataCards/Summaries/RecentTransactionsCard.tsx";
+
 import {Button, Card, Carousel, IconButton} from "@chakra-ui/react";
 import type {LocationLinkCardType} from "@/types/DataCards.ts";
 import {MdArrowBack, MdArrowForward} from "react-icons/md";
 import AuthService from "@/services/AuthService.ts";
+import {BalanceCard} from "@/components/ui/DataCards/Summaries/BalanceCard.tsx";
 
 
 const PageDashboard = () => {
@@ -25,7 +26,7 @@ const PageDashboard = () => {
                                 }
             >
                 <ActionsRow/>
-                <FinanceSummary/>
+                <BalanceCard title="Saldo total"/>
 
                 <RecentTransactionsCard/>
             </DashboardContainer>

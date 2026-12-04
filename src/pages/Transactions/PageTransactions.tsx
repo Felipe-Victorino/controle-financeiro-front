@@ -3,7 +3,7 @@ import DashboardContainer from "@/components/ui/Containers/DashboardContainer.ts
 import DashboardTitle from "@/components/ui/DashboardTitle/DashboardTitle.tsx";
 import type {CategoryResponseValues, TransactionResponseValues} from "@/types/ServerResponseDTO.ts";
 import {formatCurrency} from "@/utils/format.ts";
-import {Badge, Button, HStack, Icon, Spinner, Text, VStack} from "@chakra-ui/react";
+import {Badge, Button, HStack, Icon, Separator, Spinner, Text, VStack} from "@chakra-ui/react";
 import {useParams} from "react-router-dom";
 import {toaster} from "@/components/ui/toaster.tsx";
 import {useRequest} from "@/hooks/useRequest.ts";
@@ -18,6 +18,7 @@ import {EMPTY_TRANSACTION} from "@/types/Transactions/TransactionTypes.ts";
 import {ConfirmDialog} from "@/components/ui/ModalDialog/ConfirmDialog.tsx";
 import {buildTransactionColumns} from "@/pages/Transactions/form/TransactionColumns.tsx";
 import DataTable from "@/components/ui/DataTable/DataTable.tsx";
+import {BalanceCard} from "@/components/ui/DataCards/Summaries/BalanceCard.tsx";
 
 type DialogMode = "create" | "edit" | "delete" | null;
 
@@ -84,6 +85,10 @@ const PageTransactions = () => {
                         <Text fontWeight="semibold">Saldo: {formatCurrency(balance)}</Text>
                     </HStack>
                 </HStack>
+
+                <BalanceCard title="Saldo da carteira" walletId={walletId} reloadSignal={txs.data}/>
+
+                <Separator/>
 
                 <DataTable
                     items={transactions}
